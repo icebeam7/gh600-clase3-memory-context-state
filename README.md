@@ -16,19 +16,19 @@ Repositorio continuación conceptual del sistema de tickets de la clase 2. Usar 
 
 6. Ejecuta `python -m unittest discover -s tests -v`. Las cuatro pruebas deben pasar. El defecto de la aplicación de ejemplo es deliberado y no pertenece a estas pruebas del motor.
 
-7. Ejecuta los siguientes comandos para iniciar sesión con la CLI de GitHub y crear un repositorio privado con los archivos actuales de tu proyecto: 
+7. Ejecuta los siguientes comandos para iniciar sesión con la CLI de GitHub y crear un repositorio público con los archivos actuales de tu proyecto: 
 
 ```bash
 gh auth login
 git init -b main
 git add .
 git commit -m "GH600 clase 3"
-gh repo create gh600-clase3 --private --source=. --remote=origin --push
+gh repo create gh600-clase3 --public --source=. --remote=origin --push
 ```
 
 Si ya existe el repo usa otro nombre. 
 
-8. Da clic en tu ícono de perfil, elige `Settings` > `Developer Settings` > `Personal access tokens` > `Fine-grained tokens`. Crea un fine-grained PAT que tenga permiso de cuenta Copilot Requests sobre tu repositorio privado que acabas de crear. No necesita permisos de escritura al repositorio para esta práctica. No pegues el token en el código. En organizaciones puede haber políticas o autenticación alternativa con GITHUB_TOKEN.
+8. Da clic en tu ícono de perfil, elige `Settings` > `Developer Settings` > `Personal access tokens` > `Fine-grained tokens`. Crea un fine-grained PAT que tenga permiso de cuenta Copilot Requests sobre tu repositorio que acabas de crear. No necesita permisos de escritura al repositorio para esta práctica. No pegues el token en el código. En organizaciones puede haber políticas o autenticación alternativa con GITHUB_TOKEN.
 
 9. Ahora ve a tu repositorio y elige `Settings` > `Secrets and variables` > `Actions` > `New repository secret`. Crea `COPILOT_REQUESTS_TOKEN` y asigna el valor del PAT Token creado en el paso anterior. 
 
